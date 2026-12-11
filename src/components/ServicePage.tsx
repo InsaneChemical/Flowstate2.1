@@ -17,6 +17,8 @@ interface ServicePageProps {
   plansTitle: string;
   whatsappMessage: string;
   related: { href: string; label: string };
+  sections?: { title: string; paragraphs: string[] }[];
+  faqs?: { q: string; a: string }[];
 }
 
 const steps = [
@@ -46,6 +48,8 @@ export function ServicePage({
   plansTitle,
   whatsappMessage,
   related,
+  sections = [],
+  faqs = [],
 }: ServicePageProps) {
   const jsonLd = {
     "@context": "https://schema.org",
@@ -171,6 +175,22 @@ export function ServicePage({
           </div>
         </section>
 
+        {sections.map((s) => (
+          <section key={s.title} className="section-pad" style={{ paddingTop: 0, paddingBottom: 48 }}>
+            <div className="section-inner" style={{ maxWidth: 760 }}>
+              <h2 style={h2}>{s.title}</h2>
+              {s.paragraphs.map((para) => (
+                <p
+                  key={para}
+                  style={{ fontFamily: "var(--font-dm)", fontSize: 16, lineHeight: 1.8, color: "#94a3b8", margin: "0 0 16px" }}
+                >
+                  {para}
+                </p>
+              ))}
+            </div>
+          </section>
+        ))}
+
         <section className="section-pad" style={{ paddingTop: 0, paddingBottom: 56 }}>
           <div className="section-inner">
             <h2 style={h2}>{plansTitle}</h2>
@@ -288,6 +308,34 @@ export function ServicePage({
             </div>
           </div>
         </section>
+
+        {faqs.length > 0 ? (
+          <section className="section-pad" style={{ paddingTop: 0, paddingBottom: 56 }}>
+            <div className="section-inner" style={{ maxWidth: 760 }}>
+              <h2 style={h2}>Common questions</h2>
+              <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
+                {faqs.map((f) => (
+                  <div
+                    key={f.q}
+                    style={{
+                      borderRadius: 14,
+                      padding: "20px 22px",
+                      background: "rgba(255,255,255,0.03)",
+                      border: "1px solid rgba(255,255,255,0.07)",
+                    }}
+                  >
+                    <h3 style={{ fontFamily: "var(--font-syne)", fontSize: 17, fontWeight: 700, color: "#f8fafc", margin: "0 0 8px" }}>
+                      {f.q}
+                    </h3>
+                    <p style={{ fontFamily: "var(--font-dm)", fontSize: 15, lineHeight: 1.7, color: "#94a3b8", margin: 0 }}>
+                      {f.a}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </section>
+        ) : null}
 
         <section className="section-pad" style={{ paddingTop: 0 }}>
           <div className="section-inner" style={{ maxWidth: 760, textAlign: "center" }}>
