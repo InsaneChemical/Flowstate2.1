@@ -234,6 +234,7 @@ export function HeroVisual() {
             alt="Flowstate Media logo mark"
             width={58}
             height={58}
+            priority
             style={{
               objectFit: "contain",
               filter: "drop-shadow(0 0 8px rgba(6,182,212,0.55)) drop-shadow(0 0 16px rgba(99,102,241,0.3))",

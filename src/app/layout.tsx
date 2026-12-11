@@ -36,7 +36,6 @@ export const metadata: Metadata = {
   },
   openGraph: {
     type: "website",
-    url: siteUrl,
     siteName: "Flowstate Media",
     title,
     description,

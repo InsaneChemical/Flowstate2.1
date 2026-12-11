@@ -11,7 +11,7 @@ import { FinalCTA } from "@/components/FinalCTA";
 import { Footer } from "@/components/Footer";
 
 export const metadata: Metadata = {
-  title: { absolute: "Website Design & Social Media Management for Small Businesses | Flowstate Media" },
+  title: { absolute: "Small Business Websites & Social Media | Flowstate Media" },
   description:
     "Flowstate Media builds fast, mobile-friendly websites and manages social media for small businesses in the US, UK, Ireland and Europe. Websites from $450.",
   alternates: { canonical: "/" },

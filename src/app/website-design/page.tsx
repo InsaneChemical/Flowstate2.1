@@ -5,7 +5,7 @@ import { plans } from "@/lib/pricing";
 export const metadata: Metadata = {
   title: "Website Design for Small Businesses",
   description:
-    "Fast, mobile-friendly websites for small businesses, from $450. One-page and 5-page sites with SEO setup and a clear way for customers to contact you, delivered in 1 to 2 weeks.",
+    "Fast, mobile-friendly websites for small businesses from $450. One-page and 5-page sites with SEO setup, delivered in 1 to 2 weeks.",
   alternates: { canonical: "/website-design" },
 };
 

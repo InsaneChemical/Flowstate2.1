@@ -3,9 +3,9 @@ import { ServicePage } from "@/components/ServicePage";
 import { plans } from "@/lib/pricing";
 
 export const metadata: Metadata = {
-  title: "Social Media Management for Small Businesses",
+  title: "Social Media Management for Small Business",
   description:
-    "Social media management for small businesses, from $450 a month. 12 custom posts a month, a planned content calendar, community replies and a monthly performance summary.",
+    "Social media management for small businesses from $450 a month. 12 custom posts, a content calendar, community replies and monthly reports.",
   alternates: { canonical: "/social-media-management" },
 };
 
