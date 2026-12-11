@@ -3,8 +3,8 @@ import Image from "next/image";
 import Link from "next/link";
 
 const services = [
-  "Website Design",
-  "Social Media Management",
+  { label: "Website Design", href: "/website-design" },
+  { label: "Social Media Management", href: "/social-media-management" },
 ];
 
 const navLinks = [
@@ -178,15 +178,21 @@ export function Footer() {
             </h4>
             <ul style={{ listStyle: "none", padding: 0, display: "flex", flexDirection: "column", gap: 12 }}>
               {services.map((s) => (
-                <li
-                  key={s}
-                  style={{
-                    fontFamily: "var(--font-dm)",
-                    fontSize: 14,
-                    color: "#6b7d99",
-                  }}
-                >
-                  {s}
+                <li key={s.label}>
+                  <Link
+                    href={s.href}
+                    style={{
+                      fontFamily: "var(--font-dm)",
+                      fontSize: 14,
+                      color: "#6b7d99",
+                      textDecoration: "none",
+                      transition: "color 0.2s",
+                    }}
+                    onMouseEnter={(e) => ((e.currentTarget as HTMLAnchorElement).style.color = "#94a3b8")}
+                    onMouseLeave={(e) => ((e.currentTarget as HTMLAnchorElement).style.color = "#6b7d99")}
+                  >
+                    {s.label}
+                  </Link>
                 </li>
               ))}
             </ul>

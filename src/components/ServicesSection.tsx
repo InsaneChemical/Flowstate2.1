@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import { SectionHeader } from "./ui/SectionHeader";
 import { RevealWrapper } from "./ui/RevealWrapper";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
@@ -13,6 +14,7 @@ const services = [
     ),
     title: "Website Design",
     text: "Fast, mobile-friendly sites that turn visitors into enquiries.",
+    href: "/website-design",
   },
   {
     icon: (
@@ -23,6 +25,7 @@ const services = [
     ),
     title: "Social Media Management",
     text: "Consistent posting, content and engagement, handled for you.",
+    href: "/social-media-management",
   },
 ];
 
@@ -91,6 +94,20 @@ export function ServicesSection() {
                 >
                   {s.text}
                 </p>
+                <Link
+                  href={s.href}
+                  style={{
+                    display: "inline-block",
+                    marginTop: 16,
+                    fontFamily: "var(--font-dm)",
+                    fontSize: 15,
+                    fontWeight: 600,
+                    color: "#06b6d4",
+                    textDecoration: "none",
+                  }}
+                >
+                  Learn more about {s.title.toLowerCase()}
+                </Link>
               </div>
             </RevealWrapper>
           ))}

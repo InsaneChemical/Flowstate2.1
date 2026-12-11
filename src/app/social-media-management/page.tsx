@@ -1,0 +1,33 @@
+import type { Metadata } from "next";
+import { ServicePage } from "@/components/ServicePage";
+import { plans } from "@/lib/pricing";
+
+export const metadata: Metadata = {
+  title: "Social Media Management for Small Businesses",
+  description:
+    "Social media management for small businesses, from $450 a month. 12 custom posts a month, a planned content calendar, community replies and a monthly performance summary.",
+  alternates: { canonical: "/social-media-management" },
+};
+
+export default function SocialMediaManagementPage() {
+  return (
+    <ServicePage
+      path="/social-media-management"
+      serviceName="Social Media Management"
+      headline="Social media management that"
+      highlight="keeps your business active."
+      intro="Posting consistently is hard when you are running a business. We plan the content, create the posts and reply to your community, so your accounts stay active and your customers stay engaged."
+      includesTitle="What you get each month"
+      includes={[
+        "12 custom posts with captions and hashtags",
+        "A content calendar planned in advance, so you always know what is coming",
+        "Replies and engagement with your community",
+        "A monthly performance summary",
+      ]}
+      plansTitle="Social media plan"
+      plans={plans.filter((p) => p.id === "social")}
+      whatsappMessage="Hi! I'd like to talk about social media management for my business."
+      related={{ href: "/website-design", label: "website design" }}
+    />
+  );
+}
