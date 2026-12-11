@@ -68,11 +68,31 @@ export function ServicePage({
   return (
     <>
       <Navbar />
-      <main id="main-content" style={{ minHeight: "100svh", background: "#050a14" }}>
+      <main
+        id="main-content"
+        style={{ position: "relative", overflow: "hidden", minHeight: "100svh", background: "#050a14" }}
+      >
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
+        <div
+          aria-hidden="true"
+          style={{
+            position: "absolute",
+            top: 0,
+            left: 0,
+            right: 0,
+            height: 900,
+            pointerEvents: "none",
+            backgroundImage:
+              "radial-gradient(ellipse 45% 40% at 18% 12%, rgba(6,182,212,0.22), transparent 70%), radial-gradient(ellipse 45% 40% at 82% 22%, rgba(129,140,248,0.2), transparent 70%), linear-gradient(rgba(6,182,212,0.07) 1px, transparent 1px), linear-gradient(90deg, rgba(6,182,212,0.07) 1px, transparent 1px)",
+            backgroundSize: "100% 100%, 100% 100%, 60px 60px, 60px 60px",
+            WebkitMaskImage: "linear-gradient(to bottom, #000 40%, transparent 100%)",
+            maskImage: "linear-gradient(to bottom, #000 40%, transparent 100%)",
+          }}
+        />
+        <div style={{ position: "relative", zIndex: 1 }}>
 
         <section className="section-pad" style={{ paddingTop: 140, paddingBottom: 56, textAlign: "center" }}>
           <div className="section-inner" style={{ maxWidth: 760 }}>
@@ -284,6 +304,7 @@ export function ServicePage({
             </p>
           </div>
         </section>
+        </div>
       </main>
       <Footer />
       <style>{`
