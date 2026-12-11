@@ -16,7 +16,7 @@ const dmSans = DM_Sans({
 });
 
 const siteUrl = SITE_URL;
-const title = "Website Design & Social Media Management for Small Businesses | Flowstate Media";
+const title = "Small Business Websites & Social Media | Flowstate Media";
 const description =
   "Flowstate Media builds fast, mobile-friendly websites and manages social media for small businesses in the US, UK, Ireland and Europe. Websites from $450.";
 

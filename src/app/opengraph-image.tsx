@@ -90,11 +90,12 @@ export default async function OpengraphImage() {
           style={{
             display: "flex",
             fontFamily: "Syne",
-            fontSize: 66,
+            fontSize: 50,
             fontWeight: 800,
             letterSpacing: "-0.03em",
             color: "#f8fafc",
-            lineHeight: 1.05,
+            lineHeight: 1.1,
+            whiteSpace: "nowrap",
           }}
         >
           Websites and social media
@@ -103,13 +104,14 @@ export default async function OpengraphImage() {
           style={{
             display: "flex",
             fontFamily: "Syne",
-            fontSize: 66,
+            fontSize: 50,
             fontWeight: 800,
             letterSpacing: "-0.03em",
             backgroundImage: "linear-gradient(135deg, #06b6d4 0%, #818cf8 100%)",
             backgroundClip: "text",
             color: "transparent",
-            lineHeight: 1.05,
+            lineHeight: 1.1,
+            whiteSpace: "nowrap",
           }}
         >
           that bring you customers.

@@ -2,14 +2,19 @@ import type { Metadata } from "next";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { PricingSection } from "@/components/PricingSection";
+import { socialMeta } from "@/lib/seo";
+
+const title = "Website Design & Social Media Pricing";
+const description =
+  "Simple USD pricing for small business website design and monthly social media management. Websites from $450, social media from $450 a month.";
 
 export const metadata: Metadata = {
-  title: "Website Design & Social Media Pricing",
-  description:
-    "Simple USD pricing for small business website design and monthly social media management. Websites from $450, social media from $450 a month.",
+  title,
+  description,
   alternates: {
     canonical: "/pricing",
   },
+  ...socialMeta(title, description),
 };
 
 const trustPoints = [

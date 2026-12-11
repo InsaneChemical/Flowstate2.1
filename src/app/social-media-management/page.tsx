@@ -1,12 +1,17 @@
 import type { Metadata } from "next";
 import { ServicePage } from "@/components/ServicePage";
 import { plans } from "@/lib/pricing";
+import { socialMeta } from "@/lib/seo";
+
+const title = "Social Media Management for Small Business";
+const description =
+  "Social media management for small businesses from $450 a month. 12 custom posts, a content calendar, community replies and monthly reports.";
 
 export const metadata: Metadata = {
-  title: "Social Media Management for Small Business",
-  description:
-    "Social media management for small businesses from $450 a month. 12 custom posts, a content calendar, community replies and monthly reports.",
+  title,
+  description,
   alternates: { canonical: "/social-media-management" },
+  ...socialMeta(title, description),
 };
 
 export default function SocialMediaManagementPage() {

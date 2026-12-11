@@ -1,12 +1,17 @@
 import type { Metadata } from "next";
 import { ServicePage } from "@/components/ServicePage";
 import { plans } from "@/lib/pricing";
+import { socialMeta } from "@/lib/seo";
+
+const title = "Website Design for Small Businesses";
+const description =
+  "Fast, mobile-friendly websites for small businesses from $450. One-page and 5-page sites with SEO setup, delivered in 1 to 2 weeks.";
 
 export const metadata: Metadata = {
-  title: "Website Design for Small Businesses",
-  description:
-    "Fast, mobile-friendly websites for small businesses from $450. One-page and 5-page sites with SEO setup, delivered in 1 to 2 weeks.",
+  title,
+  description,
   alternates: { canonical: "/website-design" },
+  ...socialMeta(title, description),
 };
 
 export default function WebsiteDesignPage() {
