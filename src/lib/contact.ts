@@ -1,4 +1,4 @@
-export const SITE_URL = "https://flowstatemedia.co.za";
+export const SITE_URL = "https://www.flowstatemedia.co.za";
 export const WHATSAPP_NUMBER = "27690390431";
 
 export function whatsappHref(message: string) {

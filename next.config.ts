@@ -7,7 +7,7 @@ const nextConfig: NextConfig = {
       {
         source: "/:path*",
         has: [{ type: "host", value: "flowstate-2-0.vercel.app" }],
-        destination: "https://flowstatemedia.co.za/:path*",
+        destination: "https://www.flowstatemedia.co.za/:path*",
         permanent: true,
       },
     ];
