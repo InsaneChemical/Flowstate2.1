@@ -33,7 +33,7 @@ export function ServicesSection() {
     <section id="services" className="section-pad">
       <div className="section-inner">
         <SectionHeader
-          title="Two things, done well: get you found and keep you active."
+          title="A website that gets you found. Social media that keeps you seen."
         />
         <div
           ref={ref as React.RefObject<HTMLDivElement>}
