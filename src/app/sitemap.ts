@@ -1,6 +1,7 @@
-import type { MetadataRoute } from "next";
+﻿import type { MetadataRoute } from "next";
+import { SITE_URL } from "@/lib/contact";
 
-const siteUrl = "https://flowstatemedia.co.za";
+const siteUrl = SITE_URL;
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = new Date();
@@ -32,3 +33,4 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
   ];
 }
+

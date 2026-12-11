@@ -5,7 +5,6 @@ import Link from "next/link";
 const services = [
   "Website Design",
   "Social Media Management",
-  "Web3 Community Support",
 ];
 
 const navLinks = [
@@ -59,8 +58,7 @@ export function Footer() {
                 marginBottom: 24,
               }}
             >
-              Smarter media. Smoother growth. We build connected digital systems
-              that turn attention into revenue.
+              Websites and social media that bring small businesses customers.
             </p>
             {/* Social icons */}
             <div style={{ display: "flex", gap: 10 }}>
@@ -80,7 +78,7 @@ export function Footer() {
                   alignItems: "center",
                   justifyContent: "center",
                   color: "#6b7d99",
-                  transition: "all 0.25s",
+                  transition: "border-color 0.25s, color 0.25s",
                 }}
                 onMouseEnter={(e) => {
                   (e.currentTarget as HTMLAnchorElement).style.borderColor = "rgba(6,182,212,0.3)";
@@ -113,7 +111,7 @@ export function Footer() {
                   alignItems: "center",
                   justifyContent: "center",
                   color: "#6b7d99",
-                  transition: "all 0.25s",
+                  transition: "border-color 0.25s, color 0.25s",
                 }}
                 onMouseEnter={(e) => {
                   (e.currentTarget as HTMLAnchorElement).style.borderColor = "rgba(6,182,212,0.3)";
@@ -145,7 +143,7 @@ export function Footer() {
                   alignItems: "center",
                   justifyContent: "center",
                   color: "#6b7d99",
-                  transition: "all 0.25s",
+                  transition: "border-color 0.25s, color 0.25s",
                 }}
                 onMouseEnter={(e) => {
                   (e.currentTarget as HTMLAnchorElement).style.borderColor = "rgba(6,182,212,0.3)";
@@ -172,8 +170,6 @@ export function Footer() {
                 fontFamily: "var(--font-dm)",
                 fontSize: 12,
                 fontWeight: 600,
-                letterSpacing: "0.2em",
-                textTransform: "uppercase",
                 color: "#6b7d99",
                 marginBottom: 20,
               }}
@@ -203,8 +199,6 @@ export function Footer() {
                 fontFamily: "var(--font-dm)",
                 fontSize: 12,
                 fontWeight: 600,
-                letterSpacing: "0.2em",
-                textTransform: "uppercase",
                 color: "#6b7d99",
                 marginBottom: 20,
               }}
@@ -293,3 +287,4 @@ export function Footer() {
     </footer>
   );
 }
+

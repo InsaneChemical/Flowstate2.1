@@ -77,8 +77,6 @@ export function LegalLayout({ badge, title, subtitle, lastUpdated, sections }: L
                 fontFamily: "var(--font-dm)",
                 fontSize: 12,
                 fontWeight: 600,
-                letterSpacing: "0.1em",
-                textTransform: "uppercase",
                 color: "#67e8f9",
               }}
             >

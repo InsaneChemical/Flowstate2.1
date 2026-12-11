@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 import { useEffect, useRef, useState } from "react";
 import { motion } from "motion/react";
 
@@ -13,7 +13,6 @@ type StatDef = {
 const stats: StatDef[] = [
   { target: 20,   suffix: "+", text: "20+",  label: "Clients Served",    sublabel: "across SA & EU"     },
   { target: 4,    suffix: "+", text: "4+",   label: "Years Experience",  sublabel: "in digital growth"  },
-  { target: null, suffix: "",  text: "Web3", label: "Community Native",  sublabel: "Telegram & Discord" },
   { target: 100,  suffix: "%", text: "100%", label: "Growth Focused",    sublabel: "on every project"   },
 ];
 
@@ -38,34 +37,48 @@ function useCountUpTrigger() {
 function AnimatedNumber({
   target, suffix, text, triggered, delay = 0,
 }: { target: number | null; suffix: string; text: string; triggered: boolean; delay?: number }) {
-  const [display, setDisplay] = useState<string>("0");
+  // Start on the real value so server render, no-JS and failed animations all show the final number.
+  const finalValue = target === null ? text : `${target}${suffix}`;
+  const [display, setDisplay] = useState<string>(finalValue);
   const hasAnimated = useRef(false);
 
   useEffect(() => {
     if (!triggered || target === null || hasAnimated.current) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    let raf = 0;
+    let safetyTimer: ReturnType<typeof setTimeout> | undefined;
+    const duration = Math.min(1600, target * 50 + 600);
+
+    const finish = () => setDisplay(`${target}${suffix}`);
 
     const run = () => {
       hasAnimated.current = true;
-      const duration = Math.min(1600, target * 50 + 600);
       const startTime = performance.now();
-      function tick(now: number) {
-        const elapsed = now - startTime;
-        const t = Math.min(elapsed / duration, 1);
+      const tick = (now: number) => {
+        const t = Math.min((now - startTime) / duration, 1);
         const eased = 1 - Math.pow(1 - t, 3);
-        setDisplay(String(Math.round(eased * target!)));
-        if (t < 1) requestAnimationFrame(tick);
-      }
-      requestAnimationFrame(tick);
+        setDisplay(`${Math.round(eased * target)}${suffix}`);
+        if (t < 1) raf = requestAnimationFrame(tick);
+      };
+      setDisplay(`0${suffix}`);
+      raf = requestAnimationFrame(tick);
+      // rAF is paused in background tabs; guarantee the final value shows.
+      safetyTimer = setTimeout(finish, duration + 300);
     };
 
-    if (delay > 0) { const id = setTimeout(run, delay); return () => clearTimeout(id); }
-    run();
-  }, [triggered, target, delay]);
+    const startTimer = setTimeout(run, delay);
+    return () => {
+      clearTimeout(startTimer);
+      if (safetyTimer) clearTimeout(safetyTimer);
+      cancelAnimationFrame(raf);
+      // Never leave a half-finished count if the effect is torn down mid-animation.
+      if (hasAnimated.current) finish();
+    };
+  }, [triggered, target, suffix, delay]);
 
-  if (target === null) return <>{text}</>;
-  return <>{display}{suffix}</>;
+  return <>{display}</>;
 }
-
 export function StatsBar() {
   const { ref, triggered } = useCountUpTrigger();
 
@@ -82,7 +95,7 @@ export function StatsBar() {
     >
       <div
         className="stats-editorial-grid"
-        style={{ maxWidth: 1060, margin: "0 auto", display: "grid", gridTemplateColumns: "repeat(4,1fr)" }}
+        style={{ maxWidth: 1060, margin: "0 auto", display: "grid", gridTemplateColumns: "repeat(3,1fr)" }}
       >
         {stats.map((stat, i) => (
           <motion.div
@@ -121,6 +134,7 @@ export function StatsBar() {
 
             {/* Label */}
             <div
+              className="stat-label"
               style={{
                 fontFamily: "var(--font-syne)",
                 fontSize: 13,
@@ -150,32 +164,25 @@ export function StatsBar() {
         ))}
       </div>
 
+      <noscript>
+        <style>{`.stat-editorial { opacity: 1 !important; transform: none !important; }`}</style>
+      </noscript>
       <style>{`
         @media (max-width: 768px) {
           .stats-bar-outer { padding: 0 16px !important; }
           .stat-editorial { padding: 28px 8px !important; }
         }
         @media (max-width: 600px) {
-          .stats-editorial-grid {
-            grid-template-columns: repeat(2,1fr) !important;
-          }
-          .stat-editorial {
-            padding: 20px 8px !important;
-          }
           .stat-number {
-            font-size: 32px !important;
+            font-size: 28px !important;
           }
-          .stat-editorial-0, .stat-editorial-2 {
-            border-right: 1px solid rgba(255,255,255,0.05) !important;
-          }
-          .stat-editorial-1, .stat-editorial-3 {
-            border-right: none !important;
-          }
-          .stat-editorial-0, .stat-editorial-1 {
-            border-bottom: 1px solid rgba(255,255,255,0.05);
-          }
+          .stats-editorial-grid { grid-template-columns: repeat(3,1fr) !important; }
+          .stat-editorial { padding: 20px 4px !important; }
+          .stat-editorial .stat-label { font-size: 11px !important; letter-spacing: 0.02em !important; }
         }
       `}</style>
     </div>
   );
 }
+
+

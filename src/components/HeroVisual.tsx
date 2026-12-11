@@ -4,9 +4,9 @@ import Image from "next/image";
 const cards = [
   {
     id: "social",
-    label: "Social Content",
-    tagline: "Plan • Create • Engage",
-    metric: "3× reach",
+    label: "Social Media",
+    tagline: "Posts, captions, engagement",
+    metric: "12 posts a month",
     color: "#06b6d4",
     // position: top-center
     style: { top: "0%", left: "50%", transform: "translate(-50%, 0)" },
@@ -22,8 +22,8 @@ const cards = [
   {
     id: "website",
     label: "Website",
-    tagline: "Convert • Capture • Grow",
-    metric: "↑ 2.4× CVR",
+    tagline: "Mobile-friendly, built for enquiries",
+    metric: "Ready in about 1 week",
     color: "#06b6d4",
     // position: bottom-left
     style: { bottom: "2%", left: "4%", transform: "translate(0, 0)" },
@@ -37,17 +37,17 @@ const cards = [
     ),
   },
   {
-    id: "community",
-    label: "Community",
-    tagline: "Support • Moderate • Engage",
-    metric: "5k+ members",
+    id: "found",
+    label: "Get found",
+    tagline: "Google setup and local guidance",
+    metric: "SEO setup included",
     color: "#818cf8",
     // position: bottom-right
     style: { bottom: "2%", right: "4%", transform: "translate(0, 0)" },
     cx: 380, cy: 440,
     icon: (
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#818cf8" strokeWidth="1.5" strokeLinecap="round">
-        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+        <circle cx="11" cy="11" r="7" /><line x1="21" y1="21" x2="16.65" y2="16.65" />
       </svg>
     ),
   },
@@ -231,7 +231,7 @@ export function HeroVisual() {
         >
           <Image
             src="/logo-icon-clear.png"
-            alt="Flowstate"
+            alt="Flowstate Media logo mark"
             width={58}
             height={58}
             style={{
@@ -362,3 +362,4 @@ export function HeroVisual() {
     </div>
   );
 }
+

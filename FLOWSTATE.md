@@ -1,4 +1,4 @@
-# Flowstate Media — Project Context
+﻿# Flowstate Media — Project Context
 
 This file exists purely for context continuity across future chat sessions. It documents the
 actual business, brand, and decisions behind this codebase — as distinct from `AGENTS.md`,
@@ -18,7 +18,9 @@ locally and in the EU. Owner/operator: Nuno.
 
 ## Services offered (current, as of this session)
 
-Only three services are currently offered — this narrowed down from an earlier five during this
+Positioning (December 2026): "Websites and social media that bring small businesses customers", aimed at small businesses in the US, UK, Ireland and Europe (South Africa secondary). Public pricing is USD only (`src/lib/pricing.ts`). Web3 now lives only at `/web3`, which is deliberately not linked from the nav or homepage. The homepage has a low-key "AI voice agents coming soon" waitlist strip at the user's explicit request, which overrides the older no-AI-voice rule below for that strip only.
+
+Earlier note: only three services were offered — this narrowed down from an earlier five during this
 session. **Do not reintroduce AI Automation or AI Voice Agents messaging** anywhere on the site
 (hero copy, meta description, service lists, etc.) unless the user explicitly says they're
 offering them again — this was deliberately and thoroughly scrubbed once already.
@@ -97,10 +99,13 @@ hours**, **first delivery in 2 weeks**.
 
 ## Where to look for things
 
-- Homepage sections, in order: `Navbar` → `Hero` → `StatsBar` → `ProblemSection` →
-  `PhotoDivider` → `ServicesSection` → `TestimonialsSection` → `NextSteps` → `FinalCTA`
-  (contact form) → `Footer`. Assembled in `src/app/page.tsx`.
+- Homepage sections, in order: `Navbar` → `Hero` → `StatsBar` → `ServicesSection` →
+  `TestimonialsSection` → `NextSteps` (How it works) → `ComingSoon` → `PricingTeaser` →
+  `FinalCTA` (contact form) → `Footer`. Assembled in `src/app/page.tsx`. `ProblemSection` and
+  `PhotoDivider` are no longer used on the homepage.
+- Web3 page: `src/app/web3/page.tsx` (unlinked, not in the sitemap)
 - Pricing page: `src/app/pricing/page.tsx` + `src/components/PricingSection.tsx`
 - Legal pages: `src/app/privacy-policy/`, `src/app/terms-of-service/` (share `LegalLayout.tsx`)
 - SEO: metadata + JSON-LD in `src/app/layout.tsx`, `src/app/sitemap.ts`, `src/app/robots.ts`
 - Contact form backend: `src/app/api/contact/route.ts` (Resend)
+

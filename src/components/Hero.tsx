@@ -1,9 +1,8 @@
-"use client";
+﻿"use client";
 import { useEffect, useState } from "react";
 import { HeroVisual } from "./HeroVisual";
-import { CalendlyButton } from "./CalendlyButton";
-
-const badges = ["Websites", "Social Media", "Web3 Communities"];
+import Link from "next/link";
+import { whatsappHref, WHATSAPP_PATH, WHATSAPP_PATH_2 } from "@/lib/contact";
 
 
 function reveal(mounted: boolean, delay: number, direction: "up" | "right" = "up") {
@@ -63,28 +62,6 @@ export function Hero() {
       >
         {/* Left: Copy */}
         <div>
-          {/* Badge row */}
-          <div className="hero-badge-row" style={{ display: "flex", flexWrap: "wrap", gap: 8, marginBottom: 28, ...reveal(mounted, 0) }}>
-            {badges.map((b) => (
-              <span
-                key={b}
-                style={{
-                  fontFamily: "var(--font-dm)",
-                  fontSize: 12,
-                  fontWeight: 500,
-                  padding: "5px 12px",
-                  borderRadius: 100,
-                  background: "rgba(6,182,212,0.08)",
-                  border: "1px solid rgba(6,182,212,0.2)",
-                  color: "#67e8f9",
-                  letterSpacing: "0.05em",
-                }}
-              >
-                {b}
-              </span>
-            ))}
-          </div>
-
           {/* Headline */}
           <h1
             className="hero-headline"
@@ -98,9 +75,8 @@ export function Hero() {
               ...reveal(mounted, 100),
             }}
           >
-            Smarter media.
-            <br />
-            <span className="gradient-text">Smoother growth.</span>
+            Websites and social media that{" "}
+            <span className="gradient-text">bring you customers.</span>
           </h1>
 
           {/* Subheadline */}
@@ -115,23 +91,28 @@ export function Hero() {
               ...reveal(mounted, 200),
             }}
           >
-            Flowstate Media helps businesses launch conversion-focused
-            websites, create better social content, and grow engaged Web3
-            communities.
+            Flowstate Media helps small businesses get found online and stay
+            active.
           </p>
 
           {/* CTAs */}
           <div className="hero-cta-row" style={{ display: "flex", gap: 14, flexWrap: "wrap", marginBottom: 28, ...reveal(mounted, 320) }}>
-            <CalendlyButton className="btn-primary" style={{ padding: "14px 28px", fontSize: 15 }}>
-              Book a Call
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                <line x1="5" y1="12" x2="19" y2="12" />
-                <polyline points="12 5 19 12 12 19" />
+            <a
+              href={whatsappHref("Hi! I'd like to find out more about working with Flowstate Media.")}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-primary"
+              style={{ padding: "14px 28px", fontSize: 15 }}
+            >
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d={WHATSAPP_PATH} />
+                <path d={WHATSAPP_PATH_2} />
               </svg>
-            </CalendlyButton>
-            <a href="#services" className="btn-secondary" style={{ padding: "14px 28px", fontSize: 15 }}>
-              Explore Services
+              Chat on WhatsApp
             </a>
+            <Link href="/pricing" className="btn-secondary" style={{ padding: "14px 28px", fontSize: 15 }}>
+              View pricing
+            </Link>
           </div>
 
           {/* Trust badge */}
@@ -152,7 +133,7 @@ export function Hero() {
               <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
             </svg>
             <span style={{ fontFamily: "var(--font-dm)", fontSize: 13, color: "#a5b4fc", fontWeight: 500 }}>
-              4+ years Web3 community experience
+              4+ years of digital growth experience
             </span>
           </div>
         </div>
@@ -172,7 +153,7 @@ export function Hero() {
 
       <style>{`
         .hero-section { min-height: min(100svh, 880px); }
-        .hero-headline { font-size: clamp(34px, 3vw, 50px); }
+        .hero-headline { font-size: clamp(38px, 4.2vw, 62px); }
         @media (max-width: 900px) {
           .hero-section { min-height: auto; }
           .hero-grid { grid-template-columns: 1fr !important; text-align: center; }
@@ -180,7 +161,7 @@ export function Hero() {
           .hero-badge-row { justify-content: center !important; }
           .hero-cta-row  { justify-content: center !important; flex-direction: column; align-items: center; }
           .hero-trust-row { margin: 0 auto !important; }
-          .hero-headline { font-size: clamp(44px, 8vw, 72px); }
+          .hero-headline { font-size: clamp(32px, 8.4vw, 60px); }
         }
         @media (max-width: 600px) {
           #home { padding-top: 88px !important; padding-bottom: 52px !important; }
@@ -191,3 +172,5 @@ export function Hero() {
     </section>
   );
 }
+
+

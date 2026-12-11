@@ -4,9 +4,9 @@ import { Footer } from "@/components/Footer";
 import { PricingSection } from "@/components/PricingSection";
 
 export const metadata: Metadata = {
-  title: "Pricing — Flowstate Media",
+  title: "Website Design & Social Media Pricing",
   description:
-    "Straightforward, outcome-first pricing for website design, social media management, and Web3 community support.",
+    "Simple USD pricing for small business website design and monthly social media management. Websites from $450, social media from $450 a month.",
   alternates: {
     canonical: "/pricing",
   },
@@ -14,8 +14,8 @@ export const metadata: Metadata = {
 
 const trustPoints = [
   "No lock-in contracts",
-  "ZAR & EUR pricing",
-  "Outcome-first, not hourly",
+  "Prices in USD",
+  "Clear scope, no surprises",
 ];
 
 export default function PricingPage() {
@@ -59,36 +59,6 @@ export default function PricingPage() {
             borderBottom: "1px solid rgba(255,255,255,0.05)",
           }}
         >
-          <div
-            style={{
-              display: "inline-flex",
-              alignItems: "center",
-              gap: 6,
-              padding: "5px 14px",
-              borderRadius: 100,
-              background: "rgba(6,182,212,0.08)",
-              border: "1px solid rgba(6,182,212,0.2)",
-              marginBottom: 24,
-            }}
-          >
-            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#06b6d4" strokeWidth="2.5" strokeLinecap="round">
-              <line x1="12" y1="1" x2="12" y2="23" />
-              <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
-            </svg>
-            <span
-              style={{
-                fontFamily: "var(--font-dm)",
-                fontSize: 12,
-                fontWeight: 600,
-                letterSpacing: "0.1em",
-                textTransform: "uppercase",
-                color: "#67e8f9",
-              }}
-            >
-              Pricing
-            </span>
-          </div>
-
           <h1
             style={{
               fontFamily: "var(--font-syne)",
@@ -100,8 +70,8 @@ export default function PricingPage() {
               marginBottom: 20,
             }}
           >
-            Pricing built around{" "}
-            <span className="gradient-text">outcomes, not hours.</span>
+            Simple pricing for{" "}
+            <span className="gradient-text">websites and social media.</span>
           </h1>
 
           <p
@@ -114,8 +84,7 @@ export default function PricingPage() {
               margin: "0 auto 32px",
             }}
           >
-            Every tier below reflects real results — 3× reach, 2.4× conversion, 12h/week saved.
-            Pick a starting point, or book a call and we&apos;ll recommend one for you.
+            Pick a starting point below, or message us and we&apos;ll recommend one for your business.
           </p>
 
           <div
@@ -158,3 +127,4 @@ export default function PricingPage() {
     </>
   );
 }
+

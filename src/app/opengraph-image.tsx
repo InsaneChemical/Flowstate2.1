@@ -1,4 +1,4 @@
-import { ImageResponse } from "next/og";
+﻿import { ImageResponse } from "next/og";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 
@@ -19,7 +19,7 @@ async function loadGoogleFont(family: string, weight: number) {
   throw new Error(`Failed to load font: ${family} ${weight}`);
 }
 
-const badges = ["Website Design", "Social Media", "Web3 Communities"];
+const badges = ["Website Design", "Social Media"];
 
 export default async function OpengraphImage() {
   const [syneExtraBold, dmSansMedium, logoBuffer] = await Promise.all([
@@ -90,20 +90,20 @@ export default async function OpengraphImage() {
           style={{
             display: "flex",
             fontFamily: "Syne",
-            fontSize: 76,
+            fontSize: 66,
             fontWeight: 800,
             letterSpacing: "-0.03em",
             color: "#f8fafc",
             lineHeight: 1.05,
           }}
         >
-          Smarter media.
+          Websites and social media
         </div>
         <div
           style={{
             display: "flex",
             fontFamily: "Syne",
-            fontSize: 76,
+            fontSize: 66,
             fontWeight: 800,
             letterSpacing: "-0.03em",
             backgroundImage: "linear-gradient(135deg, #06b6d4 0%, #818cf8 100%)",
@@ -112,7 +112,7 @@ export default async function OpengraphImage() {
             lineHeight: 1.05,
           }}
         >
-          Smoother growth.
+          that bring you customers.
         </div>
       </div>
     ),
@@ -125,3 +125,5 @@ export default async function OpengraphImage() {
     }
   );
 }
+
+

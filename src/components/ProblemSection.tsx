@@ -27,8 +27,6 @@ export function ProblemSection() {
               style={{
                 fontFamily: "var(--font-dm)",
                 fontSize: 12,
-                letterSpacing: "0.3em",
-                textTransform: "uppercase",
                 color: "#06b6d4",
                 marginBottom: 20,
                 fontWeight: 500,

@@ -1,6 +1,5 @@
-"use client";
+﻿"use client";
 interface SectionHeaderProps {
-  label: string;
   title: string | React.ReactNode;
   subtitle?: string;
   align?: "center" | "left";
@@ -9,7 +8,6 @@ interface SectionHeaderProps {
 import React from "react";
 
 export function SectionHeader({
-  label,
   title,
   subtitle,
   align = "center",
@@ -19,19 +17,6 @@ export function SectionHeader({
     <div className={`${alignClass} section-header-wrap`}
       style={{ marginBottom: 48 }}
     >
-      <p
-        style={{
-          fontFamily: "var(--font-dm)",
-          fontSize: 12,
-          letterSpacing: "0.3em",
-          textTransform: "uppercase",
-          color: "#06b6d4",
-          marginBottom: 16,
-          fontWeight: 500,
-        }}
-      >
-        {label}
-      </p>
       <h2
         style={{
           fontFamily: "var(--font-syne)",
@@ -62,3 +47,4 @@ export function SectionHeader({
     </div>
   );
 }
+

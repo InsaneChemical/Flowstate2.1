@@ -74,7 +74,7 @@ export function Navbar() {
                   color: "rgba(255,255,255,0.6)",
                   padding: "8px 14px",
                   borderRadius: 100,
-                  transition: "all 0.2s",
+                  transition: "color 0.2s, background-color 0.2s",
                   textDecoration: "none",
                 }}
                 onMouseEnter={(e) => {

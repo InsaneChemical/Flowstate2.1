@@ -2,9 +2,9 @@
 import { motion, useReducedMotion } from "motion/react";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
 import { RevealWrapper } from "./ui/RevealWrapper";
+import { whatsappHref } from "@/lib/contact";
 
-const WHATSAPP_NUMBER = "27690390431";
-const whatsappHref = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent("Hi! I'd like to find out more about working with Flowstate Media.")}`;
+const whatsappLink = whatsappHref("Hi! I'd like to find out more about working with Flowstate Media.");
 
 interface Step {
   num: string;
@@ -20,8 +20,8 @@ interface Step {
 const steps: Step[] = [
   {
     num: "01",
-    title: "Message us on WhatsApp",
-    text: "Tell us what you need and we'll reply personally — usually within a few hours. No forms, no waiting on hold.",
+    title: "Message us",
+    text: "Tell us about your business and what you need. We reply personally on WhatsApp.",
     color: "#06b6d4",
     colorRgb: "6,182,212",
     icon: (
@@ -30,13 +30,13 @@ const steps: Step[] = [
         <path d="M12.017 2.003c-5.505 0-9.977 4.472-9.977 9.977 0 1.76.462 3.48 1.34 4.997L2 22l5.146-1.35a9.955 9.955 0 0 0 4.871 1.24h.004c5.505 0 9.977-4.472 9.977-9.977 0-2.665-1.038-5.171-2.923-7.056a9.913 9.913 0 0 0-7.058-2.854zm0 18.084h-.003a8.28 8.28 0 0 1-4.229-1.16l-.303-.18-3.055.801.815-2.978-.198-.306a8.264 8.264 0 0 1-1.269-4.404c0-4.566 3.716-8.281 8.286-8.281a8.24 8.24 0 0 1 5.858 2.428 8.227 8.227 0 0 1 2.425 5.856c-.002 4.566-3.718 8.224-8.327 8.224z" />
       </svg>
     ),
-    link: whatsappHref,
+    link: whatsappLink,
     linkLabel: "Chat now",
   },
   {
     num: "02",
-    title: "Get your proposal",
-    text: "Within 48 hours we'll send a clear plan — what we'll build, how it works, and what to expect.",
+    title: "Get a proposal within 48 hours",
+    text: "A clear plan covering what we will build, what it costs and what to expect.",
     color: "#818cf8",
     colorRgb: "129,140,248",
     icon: (
@@ -50,8 +50,8 @@ const steps: Step[] = [
   },
   {
     num: "03",
-    title: "We get to work",
-    text: "Onboarding to first deliverables in under 2 weeks. No long ramp-up, no agency runaround.",
+    title: "We build",
+    text: "We design and build it, and you review it along the way. Websites are usually ready in 1 to 2 weeks.",
     color: "#06b6d4",
     colorRgb: "6,182,212",
     icon: (
@@ -68,6 +68,7 @@ export function NextSteps() {
 
   return (
     <section
+      id="how-it-works"
       className="section-pad next-steps-section"
       style={{ paddingTop: 80, paddingBottom: 80 }}
     >
@@ -85,17 +86,6 @@ export function NextSteps() {
             y:       { duration: 0.65, ease: [0.16, 1, 0.3, 1] },
           }}
         >
-          <p style={{
-            fontFamily: "var(--font-dm)",
-            fontSize: 12,
-            letterSpacing: "0.3em",
-            textTransform: "uppercase",
-            color: "#06b6d4",
-            fontWeight: 500,
-            marginBottom: 14,
-          }}>
-            What happens next
-          </p>
           <h2 style={{
             fontFamily: "var(--font-syne)",
             fontSize: "clamp(26px, 3vw, 38px)",
@@ -105,8 +95,8 @@ export function NextSteps() {
             lineHeight: 1.15,
             margin: 0,
           }}>
-            Three steps.{" "}
-            <span style={{ color: "#6b7d99" }}>Zero runaround.</span>
+            How it works.{" "}
+            <span style={{ color: "#6b7d99" }}>Three steps, no runaround.</span>
           </h2>
         </motion.div>
 
@@ -239,3 +229,4 @@ export function NextSteps() {
     </section>
   );
 }
+

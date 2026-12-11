@@ -1,6 +1,7 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 import { Syne, DM_Sans } from "next/font/google";
 import "./globals.css";
+import { SITE_URL } from "@/lib/contact";
 
 const syne = Syne({
   variable: "--font-syne",
@@ -14,20 +15,20 @@ const dmSans = DM_Sans({
   weight: ["300", "400", "500"],
 });
 
-const siteUrl = "https://flowstatemedia.co.za";
-const title = "Flowstate Media — Smarter media. Smoother growth.";
+const siteUrl = SITE_URL;
+const title = "Website Design & Social Media Management for Small Businesses | Flowstate Media";
 const description =
-  "Flowstate Media helps businesses launch conversion-focused websites, create better social content, and grow engaged Web3 communities.";
+  "Flowstate Media builds fast, mobile-friendly websites and manages social media for small businesses in the US, UK, Ireland and Europe. Websites from $450.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title,
+  title: { default: title, template: "%s | Flowstate Media" },
   description,
   keywords: [
-    "website design",
+    "website design for small business",
     "social media management",
-    "Web3 community management",
-    "digital agency South Africa",
+    "small business website",
+    "affordable web design",
   ],
   authors: [{ name: "Flowstate Media" }],
   alternates: {
@@ -39,13 +40,13 @@ export const metadata: Metadata = {
     siteName: "Flowstate Media",
     title,
     description,
-    locale: "en_ZA",
+    locale: "en_US",
     images: [
       {
         url: "/opengraph-image",
         width: 1200,
         height: 630,
-        alt: "Flowstate Media — Smarter media. Smoother growth.",
+        alt: "Flowstate Media: websites and social media that bring small businesses customers",
       },
     ],
   },
@@ -77,21 +78,41 @@ const organizationJsonLd = {
   description,
   email: "nuno@flowstatemedia.co.za",
   telephone: "+27690390431",
-  priceRange: "R6,500–R35,000+",
+  priceRange: "$$",
   address: {
     "@type": "PostalAddress",
     addressCountry: "ZA",
   },
-  areaServed: ["ZA", "EU"],
+  areaServed: ["US", "GB", "IE", "ZA", "Europe"],
   sameAs: [
     "https://www.instagram.com/flowstate.builds",
     "https://x.com/flowstatebuilds",
   ],
-  serviceType: [
-    "Website Design",
-    "Social Media Management",
-    "Web3 Community Support",
-  ],
+  serviceType: ["Website Design", "Social Media Management"],
+  hasOfferCatalog: {
+    "@type": "OfferCatalog",
+    name: "Flowstate Media services",
+    itemListElement: [
+      {
+        "@type": "Offer",
+        name: "Launch: one-page website",
+        priceSpecification: { "@type": "PriceSpecification", price: "450", priceCurrency: "USD", minPrice: "450" },
+        itemOffered: { "@type": "Service", name: "Website Design" },
+      },
+      {
+        "@type": "Offer",
+        name: "Business: up to 5 page website",
+        priceSpecification: { "@type": "PriceSpecification", price: "900", priceCurrency: "USD", minPrice: "900" },
+        itemOffered: { "@type": "Service", name: "Website Design" },
+      },
+      {
+        "@type": "Offer",
+        name: "Social Media Growth (monthly)",
+        priceSpecification: { "@type": "UnitPriceSpecification", price: "450", priceCurrency: "USD", unitText: "MONTH" },
+        itemOffered: { "@type": "Service", name: "Social Media Management" },
+      },
+    ],
+  },
 };
 
 export default function RootLayout({
@@ -110,3 +131,4 @@ export default function RootLayout({
     </html>
   );
 }
+

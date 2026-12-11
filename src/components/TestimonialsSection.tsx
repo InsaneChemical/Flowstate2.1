@@ -49,7 +49,7 @@ function LogoBadge({
         // eslint-disable-next-line @next/next/no-img-element
         <img
           src={src}
-          alt={name}
+          alt={`${name} logo`}
           width={size}
           height={size}
           style={{
@@ -82,19 +82,6 @@ function LogoBadge({
 
 const testimonials = [
   {
-    id: 1,
-    name: "Statter Network",
-    role: "Community Management",
-    content:
-      "Flowstate managed our Telegram and Discord communities for around a year, and the impact was clear. Community engagement was strong, and they also built us a custom onboarding bot that helped streamline the process for new members. Their spam and scammer filtering systems were highly effective and gave us much better control over the community.",
-    rating: 5,
-    logo: "/clients/statter-network.png",
-    logoBg: "#000000",
-    logoPadding: 0,
-    url: "https://statter.io/#/home",
-    variant: "cyan" as const,
-  },
-  {
     id: 2,
     name: "Nature Express",
     role: "Website Design",
@@ -105,7 +92,7 @@ const testimonials = [
     logoBg: "#0a1a0e",
     logoPadding: 6,
     url: "https://naturexpressmadeira.pt/",
-    variant: "purple" as const,
+    variant: "cyan" as const,
   },
 ];
 
@@ -158,38 +145,6 @@ export function TestimonialsSection() {
           transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
           style={{ display: "flex", flexDirection: "column", gap: 24 }}
         >
-          {/* Label */}
-          <div
-            className="testimonials-label"
-            style={{
-              display: "inline-flex",
-              alignItems: "center",
-              gap: 6,
-              padding: "5px 14px",
-              borderRadius: 100,
-              background: "rgba(6,182,212,0.08)",
-              border: "1px solid rgba(6,182,212,0.2)",
-              width: "fit-content",
-            }}
-          >
-            <Star
-              size={12}
-              style={{ fill: "#06b6d4", color: "#06b6d4" }}
-            />
-            <span
-              style={{
-                fontFamily: "var(--font-dm)",
-                fontSize: 12,
-                fontWeight: 600,
-                letterSpacing: "0.1em",
-                textTransform: "uppercase",
-                color: "#67e8f9",
-              }}
-            >
-              Client Results
-            </span>
-          </div>
-
           {/* Title */}
           <h2
             style={{
@@ -217,11 +172,10 @@ export function TestimonialsSection() {
               margin: 0,
             }}
           >
-            Every project here reflects a problem solved, a brand improved,
-            or a better digital experience created for a real business.
+            Real feedback from a business we have built for.
           </p>
 
-          {/* Dot nav */}
+          {testimonials.length > 1 && (
           <div className="testimonials-dots" style={{ display: "flex", gap: 4, alignItems: "center", paddingTop: 8 }}>
             {testimonials.map((_, i) => (
               <button
@@ -257,6 +211,7 @@ export function TestimonialsSection() {
               </button>
             ))}
           </div>
+          )}
 
           {/* Who's speaking */}
           <div
@@ -561,3 +516,4 @@ export function TestimonialsSection() {
     </section>
   );
 }
+
