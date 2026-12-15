@@ -1,5 +1,6 @@
 export const SITE_URL = "https://www.flowstatemedia.co.za";
 export const WHATSAPP_NUMBER = "27690390431";
+export const CONTACT_EMAIL = "nuno@flowstatemedia.co.za";
 
 export function whatsappHref(message: string) {
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
