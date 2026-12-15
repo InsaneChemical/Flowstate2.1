@@ -152,7 +152,8 @@ export function FinalCTA() {
             marginTop: 32,
           }}
         >
-          Prefer email? Write to us at <CopyEmail color="#06b6d4" fontWeight={500} />        </p>
+          Prefer email? Write to us at <CopyEmail color="#06b6d4" fontWeight={500} />
+        </p>
       </div>
       <style>{`
         @media(max-width:768px){
