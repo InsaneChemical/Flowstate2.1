@@ -1,7 +1,7 @@
 "use client";
 import Image from "next/image";
 import Link from "next/link";
-import { CONTACT_EMAIL } from "@/lib/contact";
+import { CopyEmail } from "./CopyEmail";
 
 const services = [
   { label: "Website Design", href: "/website-design" },
@@ -62,14 +62,7 @@ export function Footer() {
               Websites and social media that bring small businesses customers.
             </p>
             <p style={{ fontFamily: "var(--font-dm)", fontSize: 14, margin: "0 0 24px" }}>
-              <a
-                href={`mailto:${CONTACT_EMAIL}`}
-                style={{ color: "#94a3b8", textDecoration: "none", transition: "color 0.2s" }}
-                onMouseEnter={(e) => ((e.currentTarget as HTMLAnchorElement).style.color = "#06b6d4")}
-                onMouseLeave={(e) => ((e.currentTarget as HTMLAnchorElement).style.color = "#94a3b8")}
-              >
-                {CONTACT_EMAIL}
-              </a>
+              <CopyEmail color="#94a3b8" hoverColor="#06b6d4" />
             </p>
             {/* Social icons */}
             <div style={{ display: "flex", gap: 10 }}>

@@ -1,7 +1,7 @@
 "use client";
 import { motion, useReducedMotion } from "motion/react";
 import { PlanBuilder } from "./PlanBuilder";
-import { CONTACT_EMAIL } from "@/lib/contact";
+import { CopyEmail } from "./CopyEmail";
 
 export function FinalCTA() {
   const reduce = useReducedMotion();
@@ -152,13 +152,7 @@ export function FinalCTA() {
             marginTop: 32,
           }}
         >
-          Prefer email? Write to us at{" "}
-          <a
-            href={`mailto:${CONTACT_EMAIL}`}
-            style={{ color: "#06b6d4", textDecoration: "none", fontWeight: 500 }}
-          >
-            {CONTACT_EMAIL}
-          </a>
+          Prefer email? Write to us at <CopyEmail color="#06b6d4" fontWeight={500} />
         </p>
       </div>
       <style>{`
