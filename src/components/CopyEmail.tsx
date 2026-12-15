@@ -66,7 +66,7 @@ export function CopyEmail({ color = "#06b6d4", hoverColor, fontWeight }: CopyEma
           transition: "opacity 0.2s",
         }}
       >
-        {copied ? "Copied to clipboard" : ""}
+        {copied ? "Copied to clipboard!" : ""}
       </span>
     </>
   );
