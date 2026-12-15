@@ -153,6 +153,9 @@ export function FinalCTA() {
           }}
         >
           Prefer email? Write to us at <CopyEmail color="#06b6d4" fontWeight={500} />
+          <span style={{ display: "block", fontSize: 13, color: "#6b7d99", marginTop: 6 }}>
+            Click the address to copy it!
+          </span>
         </p>
       </div>
       <style>{`
